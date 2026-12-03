@@ -151,7 +151,8 @@ p{margin:0}
 .kroki{list-style:none;margin:0;padding:0;display:grid;gap:30px;position:relative}
 .krok{position:relative;padding-left:66px}
 .krok__nr{position:absolute;left:0;top:-4px;width:48px;height:48px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:900;font-size:22px;z-index:1}
-.kroki__kabel{position:absolute;left:23px;top:30px;bottom:30px;width:3px;background:repeating-linear-gradient(180deg,var(--red) 0 8px,transparent 8px 14px)}
+.kroki__kabel{display:none}
+.krok:not(:last-child):after{content:"";position:absolute;left:23px;top:48px;bottom:-30px;width:3px;background:repeating-linear-gradient(180deg,var(--red) 0 8px,transparent 8px 14px)}
 .krok h3{font-size:21px;margin-bottom:6px}
 .krok p{color:var(--muted)}
 .platnosci{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px}
@@ -284,7 +285,8 @@ p{margin:0}
   .kroki{grid-template-columns:repeat(3,1fr);gap:40px}
   .krok{padding:70px 0 0}
   .krok__nr{top:0;width:52px;height:52px}
-  .kroki__kabel{left:26px;right:calc((100% - 80px)/3 - 26px);top:25px;bottom:auto;width:auto;height:3px;background:repeating-linear-gradient(90deg,var(--red) 0 8px,transparent 8px 14px)}
+  .krok:after{display:none}
+  .kroki__kabel{display:block;position:absolute;left:26px;right:calc((100% - 80px)/3 - 26px);top:25px;bottom:auto;width:auto;height:3px;background:repeating-linear-gradient(90deg,var(--red) 0 8px,transparent 8px 14px)}
   .dk{grid-template-columns:1fr 1fr;gap:64px}
   .kontakt{grid-template-columns:1fr 1.1fr;gap:56px;align-items:start}
   .dane{grid-template-columns:1fr}
@@ -331,7 +333,7 @@ p{margin:0}
   <h3>Twój koszyk <button class="panel__x" type="button" aria-label="Zamknij koszyk">&times;</button></h3>
   <p class="panel__pusty" id="pusty">Koszyk jest pusty. Dodaj podkład z listy.</p>
   <ul id="pozycje"></ul>
-  <div class="panel__suma"><span>Razem</span><span id="suma">0 zł</span></div>
+  <div class="panel__suma"><span>Razem</span><span id="suma">0&nbsp;zł</span></div>
   <a class="btn" href="#jak-kupic">Przejdź do płatności</a>
   <p class="panel__info">Płatność Przelewy24: karta, przelew, BLIK</p>
 </div>
@@ -354,18 +356,18 @@ p{margin:0}
     <div class="glowa">
       <h2>Nowości na święta i jasełka</h2>
       <svg class="kabel" aria-hidden="true"><use href="#kabel"/></svg>
-      <p>Posłuchaj fragmentu, wybierz tonację i dodaj do koszyka. Każdy podkład to 14 zł, tekst piosenki dostajesz w pakiecie.</p>
+      <p>Posłuchaj fragmentu, wybierz tonację i dodaj do koszyka. Każdy podkład to 14&nbsp;zł, tekst piosenki dostajesz w pakiecie.</p>
     </div>
     <label class="szukaj"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><input id="szukaj" type="search" placeholder="Tytuł, wykonawca albo fragment tekstu" aria-label="Szukaj piosenki"></label>
     <ul class="lista" id="lista">
-      <li class="utwor"><button class="graj" type="button" aria-label="Posłuchaj fragmentu: Zaśnij Dziecino"><i></i></button><div class="utwor__opis"><b>Zaśnij Dziecino</b><span><span class="utwor__nr">nr 1343</span> &middot; kolęda &middot; <span class="k">f-moll</span> &middot; 3:03</span></div><div class="ton">wersja podstawowa <span class="t0">0</span></div><div class="utwor__cena">14 zł</div><button class="dokosz" type="button" data-n="Zaśnij Dziecino">Do koszyka</button></li>
-      <li class="utwor"><button class="graj" type="button" aria-label="Posłuchaj fragmentu: Pachnie Świętami"><i></i></button><div class="utwor__opis"><b>Pachnie Świętami</b><span><span class="utwor__nr">nr 1296</span> &middot; Zozi &middot; <span class="k">F-dur</span> &middot; 3:23</span></div><div class="ton">tonacje <span class="t0">0</span><span>-1</span><span>-2</span></div><div class="utwor__cena">14 zł</div><button class="dokosz" type="button" data-n="Pachnie Świętami">Do koszyka</button></li>
-      <li class="utwor"><button class="graj" type="button" aria-label="Posłuchaj fragmentu: Uciekali"><i></i></button><div class="utwor__opis"><b>Uciekali</b><span><span class="utwor__nr">nr 1149</span> &middot; Studio Buffo, musical Metro &middot; <span class="k">d-moll</span></span></div><div class="ton">tonacje <span class="t0">0</span><span>-2</span><span>-3</span><span>-4</span></div><div class="utwor__cena">14 zł</div><button class="dokosz" type="button" data-n="Uciekali">Do koszyka</button></li>
-      <li class="utwor"><button class="graj" type="button" aria-label="Posłuchaj fragmentu: Kochany Panie Mikołaju"><i></i></button><div class="utwor__opis"><b>Kochany Panie Mikołaju</b><span><span class="utwor__nr">nr 214</span> &middot; Majka Jeżowska &middot; <span class="k">h-moll</span></span></div><div class="ton">tonacje <span class="t0">0</span><span>+1</span></div><div class="utwor__cena">14 zł</div><button class="dokosz" type="button" data-n="Kochany Panie Mikołaju">Do koszyka</button></li>
-      <li class="utwor"><button class="graj" type="button" aria-label="Posłuchaj fragmentu: Dziś w stajence"><i></i></button><div class="utwor__opis"><b>Dziś w stajence (wer. szybka)</b><span><span class="utwor__nr">nr 1339</span> &middot; chórek dziecięcy &middot; <span class="k">C-dur</span> &middot; 3:13</span></div><div class="ton">wersja podstawowa <span class="t0">0</span></div><div class="utwor__cena">14 zł</div><button class="dokosz" type="button" data-n="Dziś w stajence">Do koszyka</button></li>
-      <li class="utwor"><button class="graj" type="button" aria-label="Posłuchaj fragmentu: Hoł, hoł, hoł"><i></i></button><div class="utwor__opis"><b>Hoł, hoł, hoł</b><span><span class="utwor__nr">nr 1317</span> &middot; Norda Kids &middot; <span class="k">C-dur</span> &middot; 3:20</span></div><div class="ton">wersja podstawowa <span class="t0">0</span></div><div class="utwor__cena">14 zł</div><button class="dokosz" type="button" data-n="Hoł, hoł, hoł">Do koszyka</button></li>
-      <li class="utwor"><button class="graj" type="button" aria-label="Posłuchaj fragmentu: Gore gwiazdka Jezusowi"><i></i></button><div class="utwor__opis"><b>Gore gwiazdka Jezusowi</b><span><span class="utwor__nr">nr 37</span> &middot; Arka Noego &middot; <span class="k">d-moll</span> &middot; 3:14</span></div><div class="ton">tonacje <span class="t0">0</span><span>-1</span><span>-2</span><span>-5</span></div><div class="utwor__cena">14 zł</div><button class="dokosz" type="button" data-n="Gore gwiazdka Jezusowi">Do koszyka</button></li>
-      <li class="utwor"><button class="graj" type="button" aria-label="Posłuchaj fragmentu: Pastorałka od serca do ucha"><i></i></button><div class="utwor__opis"><b>Pastorałka od serca do ucha</b><span><span class="utwor__nr">nr 1146</span> &middot; Rokiczanka &middot; <span class="k">b-moll</span> &middot; 2:55</span></div><div class="ton">wersja podstawowa <span class="t0">0</span></div><div class="utwor__cena">14 zł</div><button class="dokosz" type="button" data-n="Pastorałka od serca do ucha">Do koszyka</button></li>
+      <li class="utwor"><button class="graj" type="button" aria-label="Posłuchaj fragmentu: Zaśnij Dziecino"><i></i></button><div class="utwor__opis"><b>Zaśnij Dziecino</b><span><span class="utwor__nr">nr 1343</span> &middot; kolęda &middot; <span class="k">f-moll</span> &middot; 3:03</span></div><div class="ton">wersja podstawowa <span class="t0">0</span></div><div class="utwor__cena">14&nbsp;zł</div><button class="dokosz" type="button" data-n="Zaśnij Dziecino">Do koszyka</button></li>
+      <li class="utwor"><button class="graj" type="button" aria-label="Posłuchaj fragmentu: Pachnie Świętami"><i></i></button><div class="utwor__opis"><b>Pachnie Świętami</b><span><span class="utwor__nr">nr 1296</span> &middot; Zozi &middot; <span class="k">F-dur</span> &middot; 3:23</span></div><div class="ton">tonacje <span class="t0">0</span><span>-1</span><span>-2</span></div><div class="utwor__cena">14&nbsp;zł</div><button class="dokosz" type="button" data-n="Pachnie Świętami">Do koszyka</button></li>
+      <li class="utwor"><button class="graj" type="button" aria-label="Posłuchaj fragmentu: Uciekali"><i></i></button><div class="utwor__opis"><b>Uciekali</b><span><span class="utwor__nr">nr 1149</span> &middot; Studio Buffo, musical Metro &middot; <span class="k">d-moll</span></span></div><div class="ton">tonacje <span class="t0">0</span><span>-2</span><span>-3</span><span>-4</span></div><div class="utwor__cena">14&nbsp;zł</div><button class="dokosz" type="button" data-n="Uciekali">Do koszyka</button></li>
+      <li class="utwor"><button class="graj" type="button" aria-label="Posłuchaj fragmentu: Kochany Panie Mikołaju"><i></i></button><div class="utwor__opis"><b>Kochany Panie Mikołaju</b><span><span class="utwor__nr">nr 214</span> &middot; Majka Jeżowska &middot; <span class="k">h-moll</span></span></div><div class="ton">tonacje <span class="t0">0</span><span>+1</span></div><div class="utwor__cena">14&nbsp;zł</div><button class="dokosz" type="button" data-n="Kochany Panie Mikołaju">Do koszyka</button></li>
+      <li class="utwor"><button class="graj" type="button" aria-label="Posłuchaj fragmentu: Dziś w stajence"><i></i></button><div class="utwor__opis"><b>Dziś w stajence (wer. szybka)</b><span><span class="utwor__nr">nr 1339</span> &middot; chórek dziecięcy &middot; <span class="k">C-dur</span> &middot; 3:13</span></div><div class="ton">wersja podstawowa <span class="t0">0</span></div><div class="utwor__cena">14&nbsp;zł</div><button class="dokosz" type="button" data-n="Dziś w stajence">Do koszyka</button></li>
+      <li class="utwor"><button class="graj" type="button" aria-label="Posłuchaj fragmentu: Hoł, hoł, hoł"><i></i></button><div class="utwor__opis"><b>Hoł, hoł, hoł</b><span><span class="utwor__nr">nr 1317</span> &middot; Norda Kids &middot; <span class="k">C-dur</span> &middot; 3:20</span></div><div class="ton">wersja podstawowa <span class="t0">0</span></div><div class="utwor__cena">14&nbsp;zł</div><button class="dokosz" type="button" data-n="Hoł, hoł, hoł">Do koszyka</button></li>
+      <li class="utwor"><button class="graj" type="button" aria-label="Posłuchaj fragmentu: Gore gwiazdka Jezusowi"><i></i></button><div class="utwor__opis"><b>Gore gwiazdka Jezusowi</b><span><span class="utwor__nr">nr 37</span> &middot; Arka Noego &middot; <span class="k">d-moll</span> &middot; 3:14</span></div><div class="ton">tonacje <span class="t0">0</span><span>-1</span><span>-2</span><span>-5</span></div><div class="utwor__cena">14&nbsp;zł</div><button class="dokosz" type="button" data-n="Gore gwiazdka Jezusowi">Do koszyka</button></li>
+      <li class="utwor"><button class="graj" type="button" aria-label="Posłuchaj fragmentu: Pastorałka od serca do ucha"><i></i></button><div class="utwor__opis"><b>Pastorałka od serca do ucha</b><span><span class="utwor__nr">nr 1146</span> &middot; Rokiczanka &middot; <span class="k">b-moll</span> &middot; 2:55</span></div><div class="ton">wersja podstawowa <span class="t0">0</span></div><div class="utwor__cena">14&nbsp;zł</div><button class="dokosz" type="button" data-n="Pastorałka od serca do ucha">Do koszyka</button></li>
     </ul>
     <p class="brak" id="brak">Na tej liście nie ma takiej piosenki. W pełnym katalogu wyszukiwarka sprawdzi ponad 1300 podkładów.</p>
     <div class="lista__dol">
@@ -444,15 +446,15 @@ p{margin:0}
 <section class="sek sek--szara" id="kupony">
   <div class="wrap">
     <div class="glowa">
-      <h2>Kupony: 10 zł za utwór zamiast 14 zł</h2>
+      <h2>Kupony: 10&nbsp;zł za utwór zamiast 14&nbsp;zł</h2>
       <svg class="kabel" aria-hidden="true"><use href="#kabel"/></svg>
       <p>Doładuj konto raz i pobieraj, kiedy przyjdzie kolejna uroczystość. Kupony nie tracą ważności.</p>
     </div>
     <div class="karuzela" id="k-kupony">
-      <div class="kupon"><div class="kupon__nazwa">MINI</div><div class="kupon__cena">70 zł</div><div class="kupon__ile">7 utworów</div><p class="kupon__zysk">Zamiast 98 zł. Oszczędzasz 28 zł.</p></div>
-      <div class="kupon"><div class="kupon__nazwa">MIDI</div><div class="kupon__cena">100 zł</div><div class="kupon__ile">10 utworów</div><p class="kupon__zysk">Zamiast 140 zł. Oszczędzasz 40 zł.</p></div>
-      <div class="kupon"><div class="kupon__nazwa">BIG</div><div class="kupon__cena">150 zł</div><div class="kupon__ile">15 utworów</div><p class="kupon__zysk">Zamiast 210 zł. Oszczędzasz 60 zł.</p></div>
-      <div class="kupon kupon--max"><div class="kupon__nazwa">MAX</div><div class="kupon__cena">200 zł</div><div class="kupon__ile">20 utworów</div><p class="kupon__zysk">Zamiast 280 zł. Oszczędzasz 80 zł.</p></div>
+      <div class="kupon"><div class="kupon__nazwa">MINI</div><div class="kupon__cena">70&nbsp;zł</div><div class="kupon__ile">7 utworów</div><p class="kupon__zysk">Zamiast 98&nbsp;zł. Oszczędzasz 28&nbsp;zł.</p></div>
+      <div class="kupon"><div class="kupon__nazwa">MIDI</div><div class="kupon__cena">100&nbsp;zł</div><div class="kupon__ile">10 utworów</div><p class="kupon__zysk">Zamiast 140&nbsp;zł. Oszczędzasz 40&nbsp;zł.</p></div>
+      <div class="kupon"><div class="kupon__nazwa">BIG</div><div class="kupon__cena">150&nbsp;zł</div><div class="kupon__ile">15 utworów</div><p class="kupon__zysk">Zamiast 210&nbsp;zł. Oszczędzasz 60&nbsp;zł.</p></div>
+      <div class="kupon kupon--max"><div class="kupon__nazwa">MAX</div><div class="kupon__cena">200&nbsp;zł</div><div class="kupon__ile">20 utworów</div><p class="kupon__zysk">Zamiast 280&nbsp;zł. Oszczędzasz 80&nbsp;zł.</p></div>
     </div>
     <div class="kropki" id="kr-kupony" aria-hidden="true"><i class="akt"></i><i></i><i></i><i></i></div>
     <p class="kupony__info">Potrzebujesz faktury na szkołę lub przedszkole? Napisz na sklep@karaokedzieciom.com.</p>
@@ -524,10 +526,10 @@ d.querySelectorAll('.mmenu a').forEach(function(a){a.addEventListener('click',fu
 var kosz=[],panel=d.getElementById('panel'),kb=d.querySelector('.koszyk'),toast=d.getElementById('toast'),tt;
 function rysuj(){d.getElementById('ile').textContent=kosz.length;d.getElementById('suma').textContent=(kosz.length*14)+' zł';
  d.getElementById('pusty').style.display=kosz.length?'none':'block';
- d.getElementById('pozycje').innerHTML=kosz.map(function(n){return '<li><span>'+n+'</span><span>14 zł</span></li>'}).join('')}
+ d.getElementById('pozycje').innerHTML=kosz.map(function(n){return '<li><span>'+n+'</span><span>14&nbsp;zł</span></li>'}).join('')}
 d.querySelectorAll('.dokosz').forEach(function(btn){btn.addEventListener('click',function(){
  var n=btn.dataset.n,i=kosz.indexOf(n);
- if(i<0){kosz.push(n);btn.classList.add('dodany');btn.textContent='W koszyku';pokaz('Dodano: '+n+' (14 zł)')}
+ if(i<0){kosz.push(n);btn.classList.add('dodany');btn.textContent='W koszyku';pokaz('Dodano: '+n+' (14 zł)')}
  else{kosz.splice(i,1);btn.classList.remove('dodany');btn.textContent='Do koszyka'}
  rysuj()})});
 function pokaz(t){toast.textContent=t;toast.classList.add('pok');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('pok')},2200)}
